@@ -21,7 +21,7 @@ so an interrupted run resumes.
 Build a `gold.json` of `task_id -> expected answer` as you confirm answers:
 
 ```json
-{ "8e867cd7-cff9-4e6c-867a-ff5ddc2550be": "3" }
+{ "<task_id>": "<expected answer>" }
 ```
 
 ```bash
