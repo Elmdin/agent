@@ -62,8 +62,7 @@ def gold_answers(level: int = 1) -> dict[str, str]:
         import pandas as pd
     except ImportError as exc:  # pragma: no cover - depends on the install extras
         raise GoldUnavailableError(
-            "Reading the reference answers needs pandas. Install it with "
-            "`pip install -e '.[app]'`."
+            "Reading the reference answers needs pandas. Install it with `pip install -e '.[app]'`."
         ) from exc
 
     name = f"metadata.level{level}.parquet"

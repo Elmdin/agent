@@ -279,9 +279,9 @@ class TestDocumentedDefaults:
         actual = getattr(Settings(), field)
 
         assert documented is not None, f"{variable} is undocumented"
-        assert _same(
-            documented, actual
-        ), f"{variable}: docs say {documented!r}, code says {actual!r}"
+        assert _same(documented, actual), (
+            f"{variable}: docs say {documented!r}, code says {actual!r}"
+        )
 
     def test_the_configured_model_is_documented(self):
         documented = self._documented().get("ANTHROPIC_MODEL")
