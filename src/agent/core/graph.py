@@ -69,10 +69,12 @@ def build_route_model(specs: tuple[SpecialistSpec, ...]) -> type[BaseModel]:
         return RouteDecision
 
     choices = (*(spec.name for spec in specs), FINISH)
+    # Built at runtime from the live specialists, so the checker cannot see it as a type form.
+    next_agent_type: Any = Literal[choices]
     return create_model(
         "RouteDecision",
         next_agent=(
-            Literal[choices],
+            next_agent_type,
             Field(description="The specialist to call next, or FINISH."),
         ),
         reasoning=(str, Field(description="Brief justification for this choice.")),

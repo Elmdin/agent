@@ -75,8 +75,7 @@ class Budget:
         """Why one task's cost is unacceptable, or "" when it is fine."""
         if self.max_task_usd > 0 and amount > self.max_task_usd:
             return (
-                f"one task cost ${amount:.4f}, over the "
-                f"${self.max_task_usd:.2f} per-task ceiling"
+                f"one task cost ${amount:.4f}, over the ${self.max_task_usd:.2f} per-task ceiling"
             )
         return ""
 
